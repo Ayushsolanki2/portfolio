@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <title>Ayush Solanki | Portfolio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -16,256 +16,525 @@
 
 <body>
 
-<header class="navbar">
-  <h2 class="logo">Ayush<span>.AI</span></h2>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#education">Education</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#certificates">Certificates</a>
-    <a href="#achievements">Achievements</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- Interactive Background Layers -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="aurora-bg" aria-hidden="true">
+  <div class="aurora-wave wave-1"></div>
+  <div class="aurora-wave wave-2"></div>
+  <div class="aurora-wave wave-3"></div>
+</div>
+<div class="tech-grid" aria-hidden="true"></div>
+<div class="bg-shapes" aria-hidden="true">
+  <span class="geo-ring ring-1"></span>
+  <span class="geo-ring ring-2"></span>
+  <span class="geo-diamond diamond-1"></span>
+  <span class="geo-diamond diamond-2"></span>
+</div>
+
+<!-- Floating Pill Navbar -->
+<header class="navbar-wrap">
+  <div class="navbar" id="navbar">
+    <a href="#home" class="logo">Ayush <span>Solanki</span></a>
+
+    <nav id="navMenu">
+      <a href="#home" class="nav-link active">HOME</a>
+      <a href="#about" class="nav-link">ABOUT</a>
+      <a href="#experience" class="nav-link">EXPERIENCE</a>
+      <a href="#skills" class="nav-link">SKILLS</a>
+      <a href="#projects" class="nav-link">PROJECTS</a>
+      <a href="#contact" class="nav-link">CONTACT</a>
+    </nav>
+
+    <div class="nav-right">
+      <div class="theme-switch" role="group" aria-label="Theme toggle">
+        <span class="theme-label">LIGHT</span>
+        <button class="toggle-track" id="themeToggle" aria-label="Toggle light and dark theme" aria-pressed="true">
+          <span class="toggle-thumb"></span>
+        </button>
+        <span class="theme-label">DARK</span>
+      </div>
+
+      <a href="#contact" class="nav-cta">Contact Me</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
 </header>
 
+<!-- HERO SECTION (Wireframe 1) -->
 <section id="home" class="hero">
-  <h1>Hello, I'm <span>Ayush Solanki</span></h1>
-  <h2>Associate Software Developer (Intern) &amp; Aspiring AI Engineer</h2>
-  <p>B.Tech AI &amp; ML student building smart systems, clean software &amp; modern web applications</p>
-</section>
-
-<section id="about">
-  <h2 class="section-title">About Me</h2>
-  <div class="about-content">
-    <p>
-      I am a highly motivated and detail-oriented Bachelor of Technology (B.Tech) student specializing in Artificial Intelligence and Machine Learning at Rajiv Gandhi Proudyogiki Vishwavidyalaya, Bhopal. With a strong foundation in AI, Python, SQL, HTML, and CSS, I am eager to apply academic knowledge to real-world challenges through internships, hands-on projects, and collaborative opportunities.
-    </p>
-    <p>
-      Currently working as an Associate Software Developer (Intern) at NexLogic Innovation Private Limited, I contribute to designing, developing, and testing software modules while supporting the integration of AI tools in Agile team environments. I enjoy solving complex problems, building intelligent and data-driven solutions, and continuously growing my technical and communication skills.
-    </p>
-  </div>
-</section>
-
-<section id="experience">
-  <h2 class="section-title">Experience</h2>
-
-  <div class="timeline-container">
-    <div class="experience-card">
-      <div class="card-header">
-        <div>
-          <h3>Associate Software Developer (Intern)</h3>
-          <p class="org-name"><i class="fas fa-building"></i> NexLogic Innovation Private Limited &bull; Bhopal, Madhya Pradesh</p>
-        </div>
-        <span class="date-badge">April 2026 – Present</span>
+  <div class="container hero-layout">
+    <div class="hero-text">
+      <div class="hero-badge reveal-hero">
+        <span class="pulse-dot"></span>
+        Associate Software Developer (Intern)
       </div>
-      <ul class="detail-list">
-        <li>Assisting in the design, development, and testing of software modules and applications under the guidance of senior developers.</li>
-        <li>Participating actively in sprint planning, daily stand-ups, and team discussions as part of the Agile development process.</li>
-        <li>Writing clean, well-documented, and maintainable code in accordance with NexLogic development standards.</li>
-        <li>Collaborating with cross-functional teams including design, product, and QA to deliver project milestones on time.</li>
-        <li>Supporting the integration of AI tools and technology consulting frameworks into client-facing or internal products.</li>
-        <li>Adhering to version control practices (Git) and following established workflows for code review and deployment.</li>
-      </ul>
+
+      <h1 class="hero-name reveal-hero">
+        <span>Ayush</span>
+        <span>Solanki</span>
+      </h1>
+
+      <div class="hero-bio-line reveal-hero">
+        <p>
+          I'm an Associate Software Developer (Intern) &amp; B.Tech AI/ML undergraduate working from Bhopal, India.
+        </p>
+        <p class="hero-typed-wrap">
+          <span id="typedRole">AI &amp; ML Developer</span><span class="cursor" aria-hidden="true">|</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="hero-stage reveal-hero" id="heroStage">
+      <div class="orbit-ring" aria-hidden="true"></div>
+      <div class="sphere orb-main" data-parallax="0.03"></div>
+      <div class="sphere orb-mini" data-parallax="0.07"></div>
+
+      <a href="#experience" class="cv-badge" title="View Experience & Resume">
+        <i class="fas fa-download"></i>
+        <span>CV</span>
+      </a>
+    </div>
+
+    <aside class="hero-socials reveal-hero" aria-label="Social links">
+      <a href="https://github.com/Ayushsolanki2" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://linkedin.com/in/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="mailto:ayushsolanki805@gmail.com" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      <a href="#projects" title="Projects" aria-label="Projects"><i class="fas fa-th-large"></i></a>
+    </aside>
+  </div>
+</section>
+
+<!-- ABOUT ME SECTION (Wireframe 2) -->
+<section id="about" class="reveal-section">
+  <div class="container">
+    <div class="about-header">
+      <h2 class="display-title stacked">
+        <span>About</span>
+        <span>me</span>
+      </h2>
+      <a href="#experience" class="arrow-link" aria-label="Jump to Experience">
+        <svg viewBox="0 0 80 28" class="glow-arrow" aria-hidden="true">
+          <line x1="2" y1="14" x2="72" y2="14" />
+          <polyline points="60,4 74,14 60,24" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-visual reveal-item">
+        <div class="circle-showcase">
+          <div class="holo-laptop">
+            <div class="laptop-screen">
+              <div class="code-line w70"></div>
+              <div class="code-line w45 accent"></div>
+              <div class="code-line w85"></div>
+              <div class="code-line w60 amber"></div>
+              <div class="code-line w50"></div>
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+        </div>
+        <div class="sphere orb-about" data-parallax="0.04"></div>
+      </div>
+
+      <div class="about-copy reveal-item">
+        <p>
+          Meet Ayush Solanki, a detail-oriented Bachelor of Technology (B.Tech) student specializing in Artificial Intelligence and Machine Learning at Rajiv Gandhi Proudyogiki Vishwavidyalaya, Bhopal. Armed with Python, SQL, HTML, CSS, and core ML libraries, he transforms ideas into reliable software and intelligent solutions.
+        </p>
+        <p>
+          Currently contributing as an Associate Software Developer (Intern) at NexLogic Innovation Private Limited, Ayush thrives in Agile teams—designing clean modules, integrating AI tools, and continuously learning across collaborative technical environments.
+        </p>
+        <div class="about-actions">
+          <a href="#contact" class="pill-btn">Contact Me</a>
+          <a href="#projects" class="pill-btn outline">Explore Work</a>
+        </div>
+        <div class="dot-matrix dot-about" aria-hidden="true"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="education">
-  <h2 class="section-title">Education</h2>
-
-  <div class="education-grid">
-    <div class="education-card">
-      <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
-      <span class="date-badge">2023 – 2027</span>
-      <h3>Bachelor of Technology in Artificial Intelligence &amp; Machine Learning</h3>
-      <p class="org-name">Rajiv Gandhi Proudyogiki Vishwavidyalaya</p>
-      <span class="location-text">Bhopal, MP</span>
+<!-- EXPERIENCE & EDUCATION SECTION -->
+<section id="experience" class="reveal-section">
+  <div class="container">
+    <div class="section-head-row">
+      <h2 class="display-title">Experience &amp; <span>Education</span></h2>
+      <span class="geo-cross" aria-hidden="true">&times;</span>
     </div>
 
-    <div class="education-card">
-      <div class="edu-icon"><i class="fas fa-school"></i></div>
-      <span class="date-badge">2021 – 2023</span>
-      <h3>Class 12th &mdash; 75%</h3>
-      <p class="org-name">MP Board of Education</p>
-      <span class="location-text">Madhya Pradesh</span>
-    </div>
+    <div class="exp-edu-layout">
+      <div class="experience-card glass-card spotlight-card reveal-item">
+        <div class="card-header">
+          <div>
+            <h3>Associate Software Developer (Intern)</h3>
+            <p class="org-name"><i class="fas fa-building"></i> NexLogic Innovation Private Limited &bull; Bhopal, Madhya Pradesh</p>
+          </div>
+          <span class="date-badge"><i class="fas fa-calendar-alt"></i> April 2026 – Present</span>
+        </div>
+        <ul class="detail-list">
+          <li>Assisting in the design, development, and testing of software modules and applications under the guidance of senior developers.</li>
+          <li>Participating actively in sprint planning, daily stand-ups, and team discussions as part of the Agile development process.</li>
+          <li>Writing clean, well-documented, and maintainable code in accordance with NexLogic development standards.</li>
+          <li>Collaborating with cross-functional teams including design, product, and QA to deliver project milestones on time.</li>
+          <li>Supporting the integration of AI tools and technology consulting frameworks into client-facing or internal products.</li>
+          <li>Adhering to version control practices (Git) and following established workflows for code review and deployment.</li>
+        </ul>
+      </div>
 
-    <div class="education-card">
-      <div class="edu-icon"><i class="fas fa-book-open"></i></div>
-      <span class="date-badge">2021</span>
-      <h3>Class 10th &mdash; 67%</h3>
-      <p class="org-name">MP Board of Education</p>
-      <span class="location-text">Madhya Pradesh</span>
-    </div>
-  </div>
-</section>
+      <div id="education" class="edu-stack">
+        <div class="edu-card glass-card spotlight-card reveal-item">
+          <span class="date-badge">2023 – 2027</span>
+          <h3>B.Tech in Artificial Intelligence &amp; Machine Learning</h3>
+          <p class="org-name">Rajiv Gandhi Proudyogiki Vishwavidyalaya &bull; Bhopal, MP</p>
+        </div>
 
-<section id="skills">
-  <h2 class="section-title">My Skills</h2>
+        <div class="edu-card glass-card spotlight-card reveal-item">
+          <span class="date-badge">2021 – 2023</span>
+          <h3>Class 12th &mdash; 75%</h3>
+          <p class="org-name">MP Board of Education &bull; Madhya Pradesh</p>
+        </div>
 
-  <div class="skills-container">
-    <div class="skill-card"><i class="fab fa-python"></i><h3>Python</h3></div>
-    <div class="skill-card"><i class="fas fa-database"></i><h3>SQL</h3></div>
-    <div class="skill-card"><i class="fab fa-html5"></i><h3>HTML5</h3></div>
-    <div class="skill-card"><i class="fab fa-css3-alt"></i><h3>CSS3</h3></div>
-    <div class="skill-card"><i class="fas fa-sitemap"></i><h3>Data Structures</h3></div>
-
-    <div class="skill-card"><i class="fas fa-brain"></i><h3>NumPy</h3></div>
-    <div class="skill-card"><i class="fas fa-chart-line"></i><h3>Pandas</h3></div>
-    <div class="skill-card"><i class="fas fa-robot"></i><h3>Scikit-learn</h3></div>
-    <div class="skill-card"><i class="fas fa-chart-bar"></i><h3>Matplotlib</h3></div>
-    <div class="skill-card"><i class="fas fa-fire"></i><h3>TensorFlow</h3></div>
-
-    <div class="skill-card"><i class="fab fa-git-alt"></i><h3>Git</h3></div>
-    <div class="skill-card"><i class="fas fa-code"></i><h3>VS Code</h3></div>
-    <div class="skill-card"><i class="fas fa-laptop-code"></i><h3>PyCharm</h3></div>
-    <div class="skill-card"><i class="fas fa-cloud"></i><h3>Google Colab</h3></div>
-    <div class="skill-card"><i class="fas fa-table"></i><h3>Google Sheets &amp; MS Excel</h3></div>
-    <div class="skill-card"><i class="fas fa-file-powerpoint"></i><h3>MS Word &amp; PowerPoint</h3></div>
-    <div class="skill-card"><i class="fas fa-lightbulb"></i><h3>Analytical Thinking</h3></div>
-  </div>
-</section>
-
-<section id="projects">
-  <h2 class="section-title">Projects</h2>
-
-  <div class="project-grid">
-    <div class="project-card">
-      <h3>Quiz Site</h3>
-      <span class="tech-tag">HTML &bull; CSS &bull; Python</span>
-      <p>Responsive web application featuring Home, User ID, Password, Academics, Events, and Contact pages, along with total marks display, view correct answer functionality, and downloadable brochures.</p>
-    </div>
-
-    <div class="project-card">
-      <h3>Simple Calculator</h3>
-      <span class="tech-tag">Python</span>
-      <p>GUI-based calculator performing basic arithmetic operations with a user-friendly interface and proper error handling.</p>
-    </div>
-
-    <div class="project-card">
-      <h3>Cafe Menu and Receipt</h3>
-      <span class="tech-tag">HTML &bull; CSS &bull; Python</span>
-      <p>Interactive ordering interface featuring food item menu listings, live order summary, and automatic total amount calculation.</p>
-    </div>
-
-    <div class="project-card">
-      <h3>AI Healthcare Assistant</h3>
-      <span class="tech-tag">Python &bull; AI Logic</span>
-      <p>Analyzes symptoms and provides intelligent suggestions using AI logic.</p>
-    </div>
-
-    <div class="project-card">
-      <h3>Responsive Portfolio Website</h3>
-      <span class="tech-tag">HTML &bull; CSS</span>
-      <p>Modern responsive portfolio designed using HTML &amp; CSS.</p>
-    </div>
-
-    <div class="project-card">
-      <h3>Student Management System</h3>
-      <span class="tech-tag">Python</span>
-      <p>Python-based system for managing student records efficiently.</p>
-    </div>
-
-    <div class="project-card">
-      <h3>Weather Forecast App</h3>
-      <span class="tech-tag">Python &bull; API</span>
-      <p>Displays real-time weather data using API integration.</p>
+        <div class="edu-card glass-card spotlight-card reveal-item">
+          <span class="date-badge">2021</span>
+          <h3>Class 10th &mdash; 67%</h3>
+          <p class="org-name">MP Board of Education &bull; Madhya Pradesh</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="certificates">
-  <h2 class="section-title">Certificates</h2>
-
-  <div class="certificate-grid">
-    <div class="certificate-card">
-      <i class="fas fa-brain"></i>
-      <h3>AI Fundamentals and Association</h3>
-      <p>Oracle</p>
-      <span>Foundational AI concepts including machine learning, computer vision, NLP, coding challenges, and workshops.</span>
+<!-- MY SKILLS SECTION (Wireframe 3: Two-Column Dot Matrix) -->
+<section id="skills" class="reveal-section">
+  <div class="container">
+    <div class="skills-header">
+      <h2 class="display-title">My Skills</h2>
+      <div class="skill-filters" role="tablist" aria-label="Filter skills">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-btn" data-filter="languages" role="tab" aria-selected="false">Languages</button>
+        <button class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; Data</button>
+        <button class="filter-btn" data-filter="tools" role="tab" aria-selected="false">Tools</button>
+      </div>
     </div>
 
-    <div class="certificate-card">
-      <i class="fas fa-comments"></i>
-      <h3>Verbal and Communication</h3>
-      <p>HP LIFE</p>
-      <span>Effective verbal and written communication strategies, active listening, clear presentations, and team collaboration.</span>
-    </div>
+    <div class="skills-matrix glass-card reveal-item" id="skillsMatrix">
+      <div class="skill-row" data-category="languages" data-level="7">
+        <span class="skill-name"><i class="fab fa-python"></i> Python</span>
+        <div class="skill-dots" aria-label="7 out of 8"></div>
+      </div>
+      <div class="skill-row" data-category="tools" data-level="7">
+        <span class="skill-name"><i class="fab fa-git-alt"></i> Git</span>
+        <div class="skill-dots" aria-label="7 out of 8"></div>
+      </div>
 
-    <div class="certificate-card">
-      <i class="fab fa-python"></i>
-      <h3>Python Programming</h3>
-      <p>Saylor Academy</p>
-      <span>Mastered lists, dictionaries, tuples, string manipulation, and real-world problem solving.</span>
-    </div>
+      <div class="skill-row" data-category="languages" data-level="6">
+        <span class="skill-name"><i class="fas fa-database"></i> SQL</span>
+        <div class="skill-dots" aria-label="6 out of 8"></div>
+      </div>
+      <div class="skill-row" data-category="tools" data-level="7">
+        <span class="skill-name"><i class="fas fa-code"></i> VS Code</span>
+        <div class="skill-dots" aria-label="7 out of 8"></div>
+      </div>
 
-    <div class="certificate-card">
-      <i class="fas fa-cloud"></i>
-      <h3>Cloud Fundamentals</h3>
-      <p>Oracle</p>
-      <span>Cloud computing concepts and services.</span>
-    </div>
+      <div class="skill-row" data-category="languages" data-level="7">
+        <span class="skill-name"><i class="fab fa-html5"></i> HTML5</span>
+        <div class="skill-dots" aria-label="7 out of 8"></div>
+      </div>
+      <div class="skill-row" data-category="tools" data-level="7">
+        <span class="skill-name"><i class="fas fa-laptop-code"></i> PyCharm</span>
+        <div class="skill-dots" aria-label="7 out of 8"></div>
+      </div>
 
-    <div class="certificate-card">
-      <i class="fas fa-robot"></i>
-      <h3>Machine Learning Basics</h3>
-      <p>Saylor Academy</p>
-      <span>Supervised and unsupervised learning concepts.</span>
-    </div>
+      <div class="skill-row" data-category="languages" data-level="7">
+        <span class="skill-name"><i class="fab fa-css3-alt"></i> CSS3</span>
+        <div class="skill-dots" aria-label="7 out of 8"></div>
+      </div>
+      <div class="skill-row" data-category="tools" data-level="7">
+        <span class="skill-name"><i class="fas fa-cloud"></i> Google Colab</span>
+        <div class="skill-dots" aria-label="7 out of 8"></div>
+      </div>
 
-    <div class="certificate-card">
-      <i class="fas fa-database"></i>
-      <h3>Data Science Fundamentals</h3>
-      <p>Oracle</p>
-      <span>Data analysis, visualization and preprocessing.</span>
+      <div class="skill-row" data-category="ai" data-level="6">
+        <span class="skill-name"><i class="fas fa-brain"></i> NumPy</span>
+        <div class="skill-dots" aria-label="6 out of 8"></div>
+      </div>
+      <div class="skill-row" data-category="ai" data-level="6">
+        <span class="skill-name"><i class="fas fa-chart-line"></i> Pandas</span>
+        <div class="skill-dots" aria-label="6 out of 8"></div>
+      </div>
+
+      <div class="skill-row" data-category="ai" data-level="6">
+        <span class="skill-name"><i class="fas fa-robot"></i> Scikit-learn</span>
+        <div class="skill-dots" aria-label="6 out of 8"></div>
+      </div>
+      <div class="skill-row" data-category="ai" data-level="6">
+        <span class="skill-name"><i class="fas fa-chart-bar"></i> Matplotlib</span>
+        <div class="skill-dots" aria-label="6 out of 8"></div>
+      </div>
+
+      <div class="skill-row" data-category="ai" data-level="5">
+        <span class="skill-name"><i class="fas fa-fire"></i> TensorFlow</span>
+        <div class="skill-dots" aria-label="5 out of 8"></div>
+      </div>
+      <div class="skill-row" data-category="languages" data-level="6">
+        <span class="skill-name"><i class="fas fa-sitemap"></i> Data Structures</span>
+        <div class="skill-dots" aria-label="6 out of 8"></div>
+      </div>
+
+      <div class="skill-row" data-category="tools" data-level="6">
+        <span class="skill-name"><i class="fas fa-table"></i> Google Sheets &amp; MS Excel</span>
+        <div class="skill-dots" aria-label="6 out of 8"></div>
+      </div>
+      <div class="skill-row" data-category="tools" data-level="7">
+        <span class="skill-name"><i class="fas fa-file-powerpoint"></i> MS Word &amp; PowerPoint</span>
+        <div class="skill-dots" aria-label="7 out of 8"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="achievements">
-  <h2 class="section-title">Achievements</h2>
-
-  <div class="achievements-grid">
-    <div class="achievement-card">
-      <i class="fas fa-trophy"></i>
-      <h3>Hackathons &amp; Coding Competitions</h3>
-      <p>Participated in hackathons, contributing to team projects in coding competitions and demonstrating problem-solving under time constraints.</p>
+<!-- MY PROJECTS SECTION (Wireframe 4: Zig-Zag Showcase) -->
+<section id="projects" class="reveal-section">
+  <div class="container projects-container">
+    <div class="projects-header">
+      <h2 class="display-title">My Projects</h2>
+      <span class="geo-cross accent" aria-hidden="true">&times;</span>
     </div>
 
-    <div class="achievement-card">
-      <i class="fas fa-microphone-alt"></i>
-      <h3>Program Anchoring &amp; Public Speaking</h3>
-      <p>Anchored technical and cultural programs, enhancing public speaking and presentation skills.</p>
-    </div>
+    <div class="dot-matrix dot-proj-1" aria-hidden="true"></div>
+    <div class="dot-matrix dot-proj-2" aria-hidden="true"></div>
 
-    <div class="achievement-card">
-      <i class="fas fa-users"></i>
-      <h3>Peer Collaboration &amp; Knowledge Sharing</h3>
-      <p>Collaborated with peers on technical projects and knowledge sharing sessions.</p>
+    <div class="project-zigzag">
+      <article class="zig-item left reveal-item">
+        <div class="zig-thumb preview-quiz">
+          <div class="mini-ui">
+            <span class="ui-pill">HTML &bull; CSS &bull; Python</span>
+            <div class="ui-bar"></div>
+            <div class="ui-bar short"></div>
+            <div class="ui-score">Score: 95%</div>
+          </div>
+        </div>
+        <div class="zig-info">
+          <h3>Quiz Site</h3>
+          <span class="zig-meta">HTML, CSS, Python</span>
+          <p>Multi-page responsive web app (Home, User ID, Password, Academics, Events, Contact) with total marks display, answer review, and downloadable brochures.</p>
+        </div>
+      </article>
+
+      <div class="zig-connector" aria-hidden="true"><span></span></div>
+
+      <article class="zig-item right reveal-item">
+        <div class="zig-thumb preview-calc">
+          <div class="mini-ui">
+            <span class="ui-pill">Python GUI</span>
+            <div class="calc-display">128 &times; 4 = 512</div>
+            <div class="calc-keys">
+              <span>7</span><span>8</span><span>9</span><span>+</span>
+            </div>
+          </div>
+        </div>
+        <div class="zig-info">
+          <h3>Simple Calculator</h3>
+          <span class="zig-meta">Python</span>
+          <p>GUI-based desktop calculator performing arithmetic operations with a clean interface and proper error handling.</p>
+        </div>
+      </article>
+
+      <div class="zig-connector flip" aria-hidden="true"><span></span><span class="geo-cross small">&times;</span></div>
+
+      <article class="zig-item left reveal-item">
+        <div class="zig-thumb preview-cafe">
+          <div class="mini-ui">
+            <span class="ui-pill">HTML &bull; CSS &bull; Python</span>
+            <div class="ui-receipt">
+              <span>Espresso &times; 2</span><span>&#8377;240</span>
+            </div>
+            <div class="ui-receipt total">
+              <span>Total</span><span>&#8377;240</span>
+            </div>
+          </div>
+        </div>
+        <div class="zig-info">
+          <h3>Cafe Menu and Receipt</h3>
+          <span class="zig-meta">HTML, CSS, Python</span>
+          <p>Interactive food item menu with order summary generation and automatic total amount calculation.</p>
+        </div>
+      </article>
+
+      <div class="zig-connector" aria-hidden="true"><span></span></div>
+
+      <article class="zig-item right reveal-item">
+        <div class="zig-thumb preview-health">
+          <div class="mini-ui">
+            <span class="ui-pill">Python &bull; AI</span>
+            <div class="pulse-line"></div>
+            <div class="ui-bar short"></div>
+          </div>
+        </div>
+        <div class="zig-info">
+          <h3>AI Healthcare Assistant</h3>
+          <span class="zig-meta">Python, AI Logic</span>
+          <p>Analyzes reported symptoms and provides intelligent guidance using structured AI logic.</p>
+        </div>
+      </article>
+
+      <div class="zig-connector flip" aria-hidden="true"><span></span></div>
+
+      <article class="zig-item left reveal-item">
+        <div class="zig-thumb preview-student">
+          <div class="mini-ui">
+            <span class="ui-pill">Python</span>
+            <div class="ui-bar"></div>
+            <div class="ui-bar short"></div>
+          </div>
+        </div>
+        <div class="zig-info">
+          <h3>Student Management System</h3>
+          <span class="zig-meta">Python</span>
+          <p>Python-based record management system built to organize and retrieve student data efficiently.</p>
+        </div>
+      </article>
+
+      <div class="zig-connector" aria-hidden="true"><span></span></div>
+
+      <article class="zig-item right reveal-item">
+        <div class="zig-thumb preview-weather">
+          <div class="mini-ui">
+            <span class="ui-pill">Python &bull; API</span>
+            <div class="weather-stat"><i class="fas fa-cloud-sun"></i> 28&deg;C</div>
+          </div>
+        </div>
+        <div class="zig-info">
+          <h3>Weather Forecast App</h3>
+          <span class="zig-meta">Python, API</span>
+          <p>Fetches and displays real-time weather conditions using live API integration.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="contact">
-  <h2 class="section-title">Contact</h2>
+<!-- CERTIFICATES & ACHIEVEMENTS SECTION -->
+<section id="certificates" class="reveal-section">
+  <div class="container">
+    <div class="section-head-row">
+      <h2 class="display-title">Certificates &amp; <span>Achievements</span></h2>
+    </div>
 
-  <div class="contact-box">
-    <p><i class="fas fa-envelope"></i> <a href="mailto:ayushsolanki805@gmail.com">ayushsolanki805@gmail.com</a></p>
-    <p><i class="fas fa-phone"></i> <a href="tel:+917649072099">+91 7649072099</a></p>
+    <div class="cert-grid">
+      <div class="cert-card glass-card spotlight-card reveal-item">
+        <i class="fas fa-brain"></i>
+        <h3>AI Fundamentals and Association</h3>
+        <span class="cert-issuer">Oracle</span>
+        <p>Machine learning, computer vision, NLP basics, coding challenges, and workshops.</p>
+      </div>
 
-    <div class="socials">
-      <a href="https://github.com/Ayushsolanki2" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
-      <a href="https://linkedin.com/in/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <div class="cert-card glass-card spotlight-card reveal-item">
+        <i class="fas fa-comments"></i>
+        <h3>Verbal and Communication</h3>
+        <span class="cert-issuer">HP LIFE</span>
+        <p>Verbal &amp; written communication strategies, active listening, clear presentations, and collaboration.</p>
+      </div>
+
+      <div class="cert-card glass-card spotlight-card reveal-item">
+        <i class="fab fa-python"></i>
+        <h3>Python Programming</h3>
+        <span class="cert-issuer">Saylor Academy</span>
+        <p>Lists, dictionaries, tuples, string manipulation, and real-world coding problem solving.</p>
+      </div>
+
+      <div class="cert-card glass-card spotlight-card reveal-item">
+        <i class="fas fa-cloud"></i>
+        <h3>Cloud Fundamentals</h3>
+        <span class="cert-issuer">Oracle</span>
+        <p>Core cloud computing concepts, architecture, and managed services.</p>
+      </div>
+
+      <div class="cert-card glass-card spotlight-card reveal-item">
+        <i class="fas fa-robot"></i>
+        <h3>Machine Learning Basics</h3>
+        <span class="cert-issuer">Saylor Academy</span>
+        <p>Supervised and unsupervised learning foundations.</p>
+      </div>
+
+      <div class="cert-card glass-card spotlight-card reveal-item">
+        <i class="fas fa-database"></i>
+        <h3>Data Science Fundamentals</h3>
+        <span class="cert-issuer">Oracle</span>
+        <p>Data analysis, preprocessing, and visualization workflows.</p>
+      </div>
+    </div>
+
+    <div class="achievements-strip">
+      <div class="ach-card glass-card spotlight-card reveal-item">
+        <i class="fas fa-trophy"></i>
+        <div>
+          <h4>Hackathons &amp; Coding Competitions</h4>
+          <p>Contributed to team projects under time constraints in coding competitions.</p>
+        </div>
+      </div>
+
+      <div class="ach-card glass-card spotlight-card reveal-item">
+        <i class="fas fa-microphone-alt"></i>
+        <div>
+          <h4>Program Anchoring &amp; Public Speaking</h4>
+          <p>Anchored technical and cultural programs, sharpening presentation and stage skills.</p>
+        </div>
+      </div>
+
+      <div class="ach-card glass-card spotlight-card reveal-item">
+        <i class="fas fa-users"></i>
+        <div>
+          <h4>Peer Collaboration &amp; Knowledge Sharing</h4>
+          <p>Collaborated with peers on technical projects and group learning sessions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT ME SECTION (Wireframe 5) -->
+<section id="contact" class="reveal-section">
+  <div class="container">
+    <div class="contact-wrapper glass-card spotlight-card reveal-item">
+      <h2 class="display-title contact-title">Contact Me</h2>
+      <p class="contact-sub">Open to software development, AI/ML internships, and collaborative technical projects.</p>
+
+      <div class="contact-methods">
+        <a class="contact-pill" href="mailto:ayushsolanki805@gmail.com">
+          <i class="fas fa-envelope"></i>
+          <span>ayushsolanki805@gmail.com</span>
+        </a>
+        <a class="contact-pill" href="tel:+917649072099">
+          <i class="fas fa-phone"></i>
+          <span>+91 7649072099</span>
+        </a>
+      </div>
+
+      <div class="contact-socials">
+        <a href="https://github.com/Ayushsolanki2" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/in/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
     </div>
   </div>
 </section>
 
 <footer>
-  <p>&copy; 2026 Ayush Solanki</p>
+  <p>&copy; 2026 Ayush Solanki &bull; Designed with Motion &amp; Craft</p>
 </footer>
 
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="script.js" defer></script>
 </body>
 </html>
